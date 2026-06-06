@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+
+const leaders = [
+  {
+    name: 'Hollie Noveletsky',
+    title: 'Chief Executive Officer',
+    initials: 'HN',
+    featured: true,
+    bio: 'An Army Reserves veteran and former nurse, Hollie brings a unique combination of military discipline, healthcare compassion, and business acumen to Novel Iron Works. As a passionate Buy American advocate, she champions domestic manufacturing and has led the company through its continued growth. Under her leadership, Novel Iron Works maintains its Woman-Owned Business certification and AISC certification.',
+  },
+  {
+    name: 'Josh Noveletsky',
+    title: 'President',
+    initials: 'JN',
+    featured: true,
+    bio: 'A second-generation leader at Novel Iron Works, Josh oversees day-to-day operations and continues the family legacy of excellence in structural steel fabrication. With a background in both military service as a 1st Lieutenant in the Rhode Island National Guard (861st Engineer Support Company) and hands-on construction management, Josh brings operational expertise and leadership to every project. Educated at Lynchburg College.',
+  },
+  {
+    name: 'Sara Proulx',
+    title: 'Chief of Staff',
+    initials: 'SP',
+    featured: false,
+    bio: 'Sara oversees internal operations and strategic coordination, ensuring all departments work together seamlessly to deliver on Novel Iron Works\' commitment to quality and on-time delivery.',
+  },
+  {
+    name: 'Raymond Proulx',
+    title: 'Head of Detailing',
+    initials: 'RP',
+    featured: false,
+    bio: 'Raymond leads the detailing department, overseeing SDS/2 3D modeling and detailing operations that drive precision fabrication and direct-download automation to the shop floor.',
+  },
+  {
+    name: 'Keith Moreau',
+    title: 'Vice President of Sales',
+    initials: 'KM',
+    featured: false,
+    email: 'kmoreau@noveliron.com',
+    ext: '120',
+    bio: 'Keith leads business development and client relationships, leveraging deep industry experience to deliver competitive structural steel solutions for projects across New England.',
+  },
+];
+
+const featuredLeaders = leaders.filter((l) => l.featured);
+const teamLeaders = leaders.filter((l) => !l.featured);
+---
+
+<BaseLayout title="Our Leadership" description="Meet the family leadership team driving innovation in structural steel at Novel Iron Works.">
+  <Hero
+    size="small"
+    title="Our Leadership"
+    subtitle="Family leadership driving innovation in structural steel."
+    showCTA={false}
+  />
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <!-- Featured leaders: full width -->
+      <div class="space-y-8 mb-12">
+        {featuredLeaders.map((leader) => (
+          <div class="card p-8">
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+              <div class="flex-shrink-0 w-24 h-24 bg-ni-bg-soft rounded-xl flex items-center justify-center">
+                <span class="text-2xl font-bold text-ni-navy/40">{leader.initials}</span>
+              </div>
+              <div>
+                <h2 class="text-2xl font-bold text-ni-navy">{leader.name}</h2>
+                <p class="text-ni-gold font-medium mt-1">{leader.title}</p>
+                <p class="text-ni-text-muted mt-4 leading-relaxed">{leader.bio}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Team leaders: 2-col grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {teamLeaders.map((leader) => (
+          <div class="card p-6">
+            <div class="flex items-start gap-5">
+              <div class="flex-shrink-0 w-16 h-16 bg-ni-bg-soft rounded-xl flex items-center justify-center">
+                <span class="text-lg font-bold text-ni-navy/40">{leader.initials}</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-ni-navy">{leader.name}</h3>
+                <p class="text-ni-gold text-sm font-medium mt-0.5">{leader.title}</p>
+                {leader.email && (
+                  <p class="text-sm text-ni-text-muted mt-1">
+                    <a href={`mailto:${leader.email}`} class="text-ni-gold hover:underline">{leader.email}</a>
+                    {leader.ext && <span> &middot; ext. {leader.ext}</span>}
+                  </p>
+                )}
+                <p class="text-ni-text-muted text-sm mt-3 leading-relaxed">{leader.bio}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="reveal">
+    <CTASection />
+  </div>
+</BaseLayout>

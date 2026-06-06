@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  image: string;
+}
+
+const { name, description, image } = Astro.props;
+---
+
+<div class="card overflow-hidden p-0">
+  <div class="aspect-[4/3] overflow-hidden">
+    <img
+      src={image}
+      alt={name}
+      class="w-full h-full object-cover"
+      loading="lazy"
+    />
+  </div>
+  <div class="p-5">
+    <h3 class="text-lg font-semibold text-ni-navy mb-2">{name}</h3>
+    <p class="text-ni-text-muted text-sm">{description}</p>
+  </div>
+</div>

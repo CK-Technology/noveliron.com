@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Estimating"
+  description="Novel Iron Works Estimating Department offers over 225 years of combined experience providing timely and competitive structural steel estimates."
+>
+  <Hero
+    title="Estimating"
+    subtitle="Over 225 years of combined experience in our Estimating Department."
+    size="small"
+    showCTA={false}
+  />
+
+  <!-- Estimating Services -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Estimating Services</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            Our Estimating Department provides a complete package from budgeting to bid estimates.
+            With over 225 years of combined experience, our team delivers timely bids with competitive
+            pricing on projects of all sizes.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            We utilize custom estimating software developed in-house to ensure accuracy and consistency
+            across all estimates. Our estimators produce detailed take-offs, budgets, and complete bid
+            packages tailored to each project's unique requirements.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed">
+            Whether you need a preliminary budget for planning purposes or a detailed bid for a
+            competitive proposal, our team has the expertise to deliver the information you need
+            on schedule.
+          </p>
+        </div>
+        <div>
+          <img
+            src="/images/services/estimating.png"
+            alt="Novel Iron Works estimating department"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section-alt">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card text-center">
+          <div class="w-14 h-14 bg-ni-gold/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">225+ Years Combined Experience</h3>
+          <p class="text-ni-text-muted text-sm">
+            Our seasoned estimators bring decades of industry knowledge to every project, ensuring
+            accurate and reliable estimates.
+          </p>
+        </div>
+        <div class="card text-center">
+          <div class="w-14 h-14 bg-ni-gold/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">Custom Estimating Software</h3>
+          <p class="text-ni-text-muted text-sm">
+            Proprietary software developed in-house provides consistent, accurate estimates
+            with detailed breakdowns for every project component.
+          </p>
+        </div>
+        <div class="card text-center">
+          <div class="w-14 h-14 bg-ni-gold/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">Competitive Pricing</h3>
+          <p class="text-ni-text-muted text-sm">
+            We deliver timely bids with competitive pricing, helping you win projects while
+            maintaining quality and value.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

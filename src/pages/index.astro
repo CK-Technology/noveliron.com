@@ -1,0 +1,150 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import ServiceCard from '@components/ServiceCard.astro';
+import StatsBar from '@components/StatsBar.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import TestimonialBlock from '@components/TestimonialBlock.astro';
+import CTASection from '@components/CTASection.astro';
+import FeatureGrid from '@components/FeatureGrid.astro';
+import { icons } from '@components/icons';
+import { projects } from '@data/projects';
+
+const featuredProjects = projects.filter((p) => p.featured);
+---
+
+<BaseLayout title="Structural Steel Fabrication Since 1956">
+  <Hero
+    backgroundImage="/images/hero/slider3.jpg"
+    title="Structural Steel Fabrication Since 1956"
+    subtitle="Second-generation, family-owned fabricators and erectors of structural steel, steel joist, and metal deck serving New England."
+    showCTA={true}
+  />
+
+  <StatsBar
+    stats={[
+      { value: 'Since 1956', label: 'Founded' },
+      { value: '26 Acres', label: 'Greenland, NH Facility' },
+      { value: '110,000 sq ft', label: 'Fabrication Space' },
+      { value: 'AISC Certified', label: 'Quality Assured' },
+    ]}
+  />
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <div class="text-center mb-12">
+        <h2>What We Do</h2>
+        <p class="text-ni-text-muted mt-4 max-w-2xl mx-auto">
+          Complete packages from estimating through erection — structural steel, steel joist, and metal deck for projects across New England.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <ServiceCard
+          title="Structural Steel Fabrication"
+          icon={icons.beam}
+          href="/services/structural-steel-fabrication"
+          description="Full-service fabrication of structural steel columns, beams, trusses, and miscellaneous steel products in our 110,000 sq ft facility."
+        />
+        <ServiceCard
+          title="Steel Erection"
+          icon={icons.crane}
+          href="/services/steel-erection"
+          description="Experienced erection crews with the equipment and expertise to safely and efficiently erect structural steel on any project."
+        />
+        <ServiceCard
+          title="Estimating"
+          icon={icons.calculator}
+          href="/services/estimating"
+          description="Over 225 years of combined estimating experience delivering accurate, competitive pricing for projects of all sizes."
+        />
+        <ServiceCard
+          title="Engineering & Detailing"
+          icon={icons.blueprint}
+          href="/services/engineering-detailing"
+          description="In-house detailing with SDS/2 3D modeling and direct-download automation for precision fabrication and faster delivery."
+        />
+        <ServiceCard
+          title="Project Management"
+          icon={icons.clipboard}
+          href="/services/project-management"
+          description="Dedicated project managers providing complete oversight from contract through final delivery and erection."
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt reveal">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2>Who We Are</h2>
+          <p class="text-ni-text-muted mt-4 leading-relaxed">
+            For over six decades, Novel Iron Works has been manufacturing and erecting structural steel for the New England construction industry. As a second-generation, family-owned business, we take pride in every connection, every beam, and every project we deliver.
+          </p>
+          <p class="text-ni-text-muted mt-4 leading-relaxed">
+            Made in the USA matters to us. Structural steel is the most recycled material on the planet, and we're proud to work with a product that supports sustainability and domestic manufacturing. Our commitment to quality, safety, and customer service has made us a trusted partner for general contractors across the region.
+          </p>
+          <a href="/about" class="btn-primary mt-6 inline-flex">Learn More</a>
+        </div>
+        <div>
+          <img
+            src="/images/facility/novel-yard.png"
+            alt="Novel Iron Works facility in Greenland, NH"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <div class="text-center mb-12">
+        <h2>Featured Projects</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {featuredProjects.map((project) => (
+          <ProjectCard
+            name={project.name}
+            location={project.location}
+            image={project.image}
+          />
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/projects" class="btn-secondary">View All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt reveal">
+    <div class="container-narrow">
+      <TestimonialBlock
+        quote="Your workmanship has not gone unnoticed and we are very pleased to have had the Novel team on this project. Your team has been an asset to this project reflecting in the completion of the job."
+        author="Kenneth Cornwell"
+        company="Gilbane Construction"
+      />
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container-narrow text-center">
+      <div class="flex flex-wrap items-center justify-center gap-8 mb-6">
+        <img src="/images/certifications/aisc-cert.png" alt="AISC Certification" class="h-16 object-contain" loading="lazy" />
+        <img src="/images/certifications/wbe-cert.png" alt="Woman-Owned Business Enterprise" class="h-16 object-contain" loading="lazy" />
+        <img src="/images/certifications/aisc-logo.png" alt="AISC Member" class="h-16 object-contain" loading="lazy" />
+      </div>
+      <p class="text-ni-text-muted text-sm">
+        AISC Certified | Woman-Owned Business | NIST 800-171 (In Progress)
+      </p>
+    </div>
+  </section>
+
+  <div class="reveal">
+    <CTASection />
+  </div>
+</BaseLayout>

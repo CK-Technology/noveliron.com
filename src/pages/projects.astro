@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import CTASection from '@components/CTASection.astro';
+import { projects } from '@data/projects';
+---
+
+<BaseLayout title="Our Projects" description="Explore Novel Iron Works' portfolio of structural steel fabrication projects across New England.">
+  <Hero
+    size="small"
+    title="Our Projects"
+    subtitle="For over six decades, Novel Iron has been manufacturing the highest quality Division 5 products at competitive pricing and with on time delivery."
+    showCTA={false}
+  />
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project) => (
+          <ProjectCard
+            name={project.name}
+            location={project.location}
+            image={project.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

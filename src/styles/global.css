@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ni-navy: #1B2A4A;
+  --color-ni-navy-dark: #0F1D35;
+  --color-ni-gold: #D4A832;
+  --color-ni-gold-light: #E8C45A;
+  --color-ni-gold-dark: #B8922A;
+  --color-ni-steel: #4A5568;
+  --color-ni-steel-light: #718096;
+  --color-ni-bg: #FFFFFF;
+  --color-ni-bg-soft: #F7F8FA;
+  --color-ni-text: #1F2937;
+  --color-ni-text-muted: #6B7280;
+  --color-ni-border: #D9E2EC;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-ni-text antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-ni-navy;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-accent {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-lg font-semibold transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-ni-gold text-ni-navy hover:bg-ni-gold-light;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-ni-navy border-2 border-ni-navy hover:bg-ni-bg-soft;
+  }
+
+  .btn-accent {
+    @apply bg-ni-navy text-white hover:bg-ni-navy-dark;
+  }
+
+  .section,
+  .section-alt {
+    @apply py-16 md:py-24;
+  }
+
+  .section-alt {
+    @apply bg-ni-bg-soft;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-white rounded-xl p-6 shadow-xs border border-ni-border hover:shadow-md hover:border-ni-gold/30 transition-all duration-200;
+  }
+}
+
+/* Scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[x-cloak] {
+  display: none !important;
+}

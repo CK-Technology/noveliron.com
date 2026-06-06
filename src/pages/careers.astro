@@ -1,0 +1,141 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout title="Careers" description="Join the Novel Iron Works team — exciting career opportunities in structural steel fabrication.">
+  <Hero
+    size="small"
+    title="Careers at Novel Iron Works"
+    subtitle="Join our dynamic team — exciting career opportunities await!"
+    showCTA={false}
+  />
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="mb-6">Grow Your Career</h2>
+          <p class="text-ni-text-muted mb-6">
+            Novel Iron Works employs a team of skilled professionals dedicated to delivering the highest quality structural steel products. We foster a supportive work environment where employees can build long-term careers and develop their expertise.
+          </p>
+          <p class="text-ni-text-muted mb-8">
+            We offer a comprehensive benefits package to support our team members and their families:
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {[
+              'Health Insurance',
+              'Dental Insurance',
+              'Vision Insurance',
+              '401k',
+              'Profit Matching',
+              'Paid Vacation',
+              '5 Sick Days/Year',
+            ].map((benefit) => (
+              <div class="card text-center p-4">
+                <p class="text-sm font-semibold text-ni-navy">{benefit}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-lg">
+          <img
+            src="/images/facility/novel-yard.png"
+            alt="Novel Iron Works fabrication facility"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">Current Openings</h2>
+
+      <div class="card max-w-3xl mx-auto">
+        <h3 class="text-xl font-bold text-ni-navy mb-4">Steel Detailer</h3>
+
+        <div class="mb-6">
+          <h4 class="font-semibold text-ni-navy mb-3">Responsibilities</h4>
+          <ul class="space-y-2 text-ni-text-muted text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Read and interpret structural and architectural drawings
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Manage and detail multiple projects simultaneously
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Communicate effectively with team members and project stakeholders
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Create RFIs and coordinate responses
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              BIM coordination with other trades
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Check own work for accuracy and completeness
+            </li>
+          </ul>
+        </div>
+
+        <div class="mb-6">
+          <h4 class="font-semibold text-ni-navy mb-3">Qualifications</h4>
+          <ul class="space-y-2 text-ni-text-muted text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              2+ years of steel detailing experience
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              Associates degree or equivalent technical education
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+              SDS2 software experience preferred
+            </li>
+          </ul>
+        </div>
+
+        <div class="border-t border-ni-border pt-6">
+          <p class="text-ni-text-muted text-sm">
+            We are also always looking for talented estimators, project managers, welders, and fitters to join our team. If you are passionate about structural steel and want to be part of a growing company, we'd love to hear from you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow text-center max-w-2xl mx-auto">
+      <h2 class="mb-6">How to Apply</h2>
+      <p class="text-ni-text-muted mb-4">
+        Send your resume and cover letter to
+        <a href="mailto:contact@noveliron.com" class="text-ni-gold hover:text-ni-gold-light font-semibold">
+          contact@noveliron.com
+        </a>
+      </p>
+      <p class="text-ni-text-muted mb-8">
+        You can also reach out through our contact form — we'd love to hear from you.
+      </p>
+      <a href="/contact" class="btn-primary">
+        Go to Contact Form
+      </a>
+    </div>
+  </section>
+
+  <CTASection
+    title="Interested in Joining Our Team?"
+    description="Novel Iron Works is always looking for talented individuals who are passionate about structural steel. Get in touch today."
+  />
+</BaseLayout>

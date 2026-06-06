@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Steel Erection"
+  description="Novel Iron Works provides complete steel erection services with open shop, prevailing wage, or union crews throughout New England."
+>
+  <Hero
+    title="Steel Erection"
+    subtitle="Complete erection services with open shop, prevailing wage, or union crews."
+    size="small"
+    showCTA={false}
+  />
+
+  <!-- Steel Erection Services -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Steel Erection Services</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-6">
+            Novel Iron Works provides complete steel erection services for projects of all sizes
+            throughout New England. Our experienced crews ensure safe, efficient, and precise
+            installation of all structural steel components.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed mb-4">Products we erect include:</p>
+          <ul class="space-y-2 text-ni-text-muted">
+            {[
+              'Structural Steel Beams & Columns',
+              'Girders',
+              'Bar Joist & Joist Girders',
+              'Trusses',
+              'Metal Deck',
+              'Bracing',
+              'Lintels',
+              'Loose Steel',
+              'Stairs',
+              'Handrails',
+              'Miscellaneous Metals',
+            ].map((item) => (
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-ni-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <img
+            src="/images/services/steel-erection.jpg"
+            alt="Steel erection crew at work"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rose Steel -->
+  <section class="section-alt">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Rose Steel</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            Rose Steel, our sister company, provides erection crews for all Novel Iron Works projects.
+            This partnership allows us to offer flexible workforce options tailored to the specific
+            requirements of each project.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed">
+            Whether your project calls for open shop, prevailing wage, or union crews, we have the
+            capability to meet your needs. This flexibility ensures we can staff projects appropriately
+            while maintaining our high standards of safety and quality.
+          </p>
+        </div>
+        <div class="flex items-center justify-center">
+          <img
+            src="/images/partners/rose-steel.png"
+            alt="Rose Steel - sister company providing erection crews"
+            class="rounded-xl shadow-lg max-w-sm w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

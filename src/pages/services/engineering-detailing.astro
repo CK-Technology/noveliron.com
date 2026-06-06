@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Engineering & Detailing"
+  description="Novel Iron Works provides in-house detailing with SDS/2 software, 3D modeling, and BIM coordination capabilities."
+>
+  <Hero
+    title="Engineering & Detailing"
+    subtitle="In-house detailing with SDS/2 software and 3D modeling capabilities."
+    size="small"
+    showCTA={false}
+  />
+
+  <!-- Detailing Services -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Detailing Services</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            Our in-house detailers use SDS/2 software to efficiently track changes, revisions,
+            specialty items, galvanized items, and steel on hold. This integrated approach ensures
+            nothing falls through the cracks from design through fabrication.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            We produce 3D models with direct CNC download capability, enabling automated fabrication
+            that improves accuracy and reduces lead times. Our detailing team works closely with
+            fabrication to ensure seamless translation from design to finished product.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed">
+            Novel Iron Works offers full BIM coordination capabilities, allowing us to integrate
+            with other trades and identify potential conflicts before they become costly issues
+            in the field.
+          </p>
+        </div>
+        <div>
+          <img
+            src="/images/services/project-management.png"
+            alt="Engineering and detailing at Novel Iron Works"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities -->
+  <section class="section-alt">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">Capabilities</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          { title: 'SDS/2 3D Modeling', description: 'Full 3D modeling with SDS/2 software for precise structural steel detailing and visualization.' },
+          { title: 'Direct CNC Download', description: 'Seamless transfer from 3D models directly to CNC equipment for automated, precision fabrication.' },
+          { title: 'BIM Coordination', description: 'Building Information Modeling integration for multi-trade coordination and clash detection.' },
+          { title: 'Change Order Tracking', description: 'Systematic tracking of all changes and revisions to maintain project accuracy and accountability.' },
+          { title: 'Connection Design', description: 'Engineered connection designs that meet structural requirements and optimize fabrication efficiency.' },
+          { title: 'Shop Drawing Production', description: 'Detailed shop drawings produced in-house for accurate fabrication and field installation.' },
+        ].map((capability) => (
+          <div class="card">
+            <div class="flex items-start gap-3">
+              <div class="flex-shrink-0 w-10 h-10 bg-ni-gold/10 rounded-lg flex items-center justify-center mt-0.5">
+                <svg class="w-5 h-5 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-ni-navy mb-1">{capability.title}</h3>
+                <p class="text-ni-text-muted text-sm">{capability.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

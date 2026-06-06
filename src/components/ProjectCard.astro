@@ -1,0 +1,25 @@
+---
+interface Props {
+  name: string;
+  location: string;
+  image: string;
+}
+
+const { name, location, image } = Astro.props;
+---
+
+<div class="group relative overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition-all duration-300">
+  <div class="aspect-[4/3] overflow-hidden">
+    <img
+      src={image}
+      alt={`${name} - ${location}`}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      loading="lazy"
+    />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-t from-ni-navy/90 via-ni-navy/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+  <div class="absolute bottom-0 left-0 right-0 p-4">
+    <h3 class="text-white font-semibold text-lg">{name}</h3>
+    <p class="text-white/80 text-sm">{location}</p>
+  </div>
+</div>

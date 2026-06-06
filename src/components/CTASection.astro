@@ -1,0 +1,57 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+  variant?: 'light' | 'dark';
+}
+
+const {
+  title = 'Ready to Start Your Next Project?',
+  description = "From estimating to final erection, Novel Iron Works has the experience and capability to deliver. Let's discuss your project.",
+  variant = 'dark'
+} = Astro.props;
+
+const isDark = variant === 'dark';
+---
+
+<section class:list={[
+  'py-16 md:py-20',
+  isDark ? 'bg-gradient-to-br from-ni-navy to-ni-navy-dark' : 'bg-ni-bg-soft'
+]}>
+  <div class="container-narrow text-center">
+    <h2 class:list={[
+      'text-3xl md:text-4xl font-bold mb-4',
+      isDark ? 'text-white' : 'text-ni-navy'
+    ]}>
+      {title}
+    </h2>
+    <p class:list={[
+      'text-lg mb-8 max-w-2xl mx-auto',
+      isDark ? 'text-white/80' : 'text-ni-text-muted'
+    ]}>
+      {description}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="/contact"
+        class:list={[
+          'btn',
+          isDark ? 'bg-ni-gold text-ni-navy hover:bg-ni-gold-light' : 'btn-primary'
+        ]}
+      >
+        Get an Estimate
+      </a>
+      <a
+        href="tel:603-436-7950"
+        class:list={[
+          'btn',
+          isDark
+            ? 'bg-white/10 text-white border border-white/20 hover:bg-white/20'
+            : 'btn-secondary'
+        ]}
+      >
+        Call 603.436.7950
+      </a>
+    </div>
+  </div>
+</section>

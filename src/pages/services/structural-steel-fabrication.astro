@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Structural Steel Fabrication"
+  description="Novel Iron Works fabricates structural steel, steel joist, and metal deck from our 110,000 sq ft facility in Greenland, NH."
+>
+  <Hero
+    title="Structural Steel Fabrication"
+    subtitle="State-of-the-art fabrication with computer-controlled equipment and a commitment to quality."
+    size="small"
+    showCTA={false}
+  />
+
+  <!-- Fabrication Excellence -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Fabrication Excellence</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            Novel Iron Works is constantly looking at new technologies and processes to improve accuracy,
+            consistency, and delivery time. Our 110,000 square foot facility is equipped with
+            computer-controlled equipment and staffed by experienced fabricators committed to producing
+            the highest quality structural steel.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            We fabricate a full range of structural steel products including wide flange beams, HSS tubing,
+            angle iron, pipe, plate, channel, steel joist, and metal decking. With over 3,500 tons of
+            steel inventory on hand, we can respond quickly to project demands and tight schedules.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed">
+            Our facility features an 8-wheel shot blast system and CNC equipment that ensures precision
+            cutting, drilling, and fitting for every piece that leaves our shop.
+          </p>
+        </div>
+        <div>
+          <img
+            src="/images/services/fabrication.png"
+            alt="Structural steel fabrication at Novel Iron Works"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products We Fabricate -->
+  <section class="section-alt">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">Products We Fabricate</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          'Wide Flange Beams',
+          'HSS Tubing',
+          'Angle Iron',
+          'Steel Pipe',
+          'Steel Plate',
+          'Channel',
+          'Steel Joist',
+          'Metal Decking',
+        ].map((product) => (
+          <div class="card flex items-center gap-3">
+            <div class="flex-shrink-0 w-10 h-10 bg-ni-gold/10 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <span class="font-semibold text-ni-navy">{product}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

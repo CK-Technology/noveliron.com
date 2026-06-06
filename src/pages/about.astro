@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import FeatureGrid from '@components/FeatureGrid.astro';
+import CTASection from '@components/CTASection.astro';
+import { icons } from '@components/icons';
+---
+
+<BaseLayout title="About Novel Iron Works" description="A second-generation, family-owned structural steel fabricator with over six decades of excellence serving New England.">
+  <Hero
+    size="small"
+    title="About Novel Iron Works"
+    subtitle="A second-generation, family-owned structural steel fabricator with over six decades of excellence."
+    showCTA={false}
+  />
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2>Our History</h2>
+          <p class="text-ni-text-muted mt-4 leading-relaxed">
+            Novel Iron Works was founded by Ralph Noveletsky in 1956 in Malden, Massachusetts. What started as a small structural steel operation grew steadily through decades of dedication to quality craftsmanship and customer service.
+          </p>
+          <p class="text-ni-text-muted mt-4 leading-relaxed">
+            In the late 1970s, the company relocated to a 26-acre facility in Greenland, New Hampshire, providing the space needed for continued growth. Over the years, Novel Iron Works has invested in computerized estimating, SDS/2 3D detailing, and direct-download automation to the fabrication shop floor — combining traditional steelwork expertise with modern technology to deliver projects faster and more accurately than ever.
+          </p>
+        </div>
+        <div>
+          <img
+            src="/images/history/history-img.jpg"
+            alt="Novel Iron Works historical photo"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt reveal">
+    <div class="container-narrow">
+      <FeatureGrid
+        columns={3}
+        features={[
+          {
+            icon: icons.clock,
+            title: 'Family-Owned Since 1956',
+            description: 'Two generations of Noveletsky family leadership committed to quality, integrity, and customer service.',
+          },
+          {
+            icon: icons.building,
+            title: '26-Acre Facility',
+            description: 'Our Greenland, NH campus includes 110,000 sq ft of fabrication space with modern equipment and technology.',
+          },
+          {
+            icon: icons.shield,
+            title: 'AISC Certified',
+            description: 'Certified by the American Institute of Steel Construction, ensuring the highest standards of quality and safety.',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2>Our Commitment</h2>
+        <p class="text-ni-text-muted mt-4 leading-relaxed">
+          Customer service is our number one priority. At Novel Iron Works, we believe that success is built on relationships, and every project is an opportunity to demonstrate our commitment to excellence.
+        </p>
+        <p class="text-ni-text-muted mt-4 leading-relaxed">
+          We deliver value-added solutions through competitive pricing, quality fabrication, and on-time delivery. Our team works closely with general contractors to understand project requirements and provide the structural steel solutions that keep construction on schedule and on budget.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt reveal">
+    <div class="container-narrow">
+      <div class="text-center mb-10">
+        <h2>Certifications & Affiliations</h2>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-10">
+        <div class="text-center">
+          <img src="/images/certifications/aisc-cert.png" alt="AISC Certification" class="h-20 object-contain mx-auto mb-3" loading="lazy" />
+          <p class="text-sm text-ni-text-muted font-medium">AISC Certified Fabricator</p>
+        </div>
+        <div class="text-center">
+          <img src="/images/certifications/wbe-cert.png" alt="Woman-Owned Business Enterprise" class="h-20 object-contain mx-auto mb-3" loading="lazy" />
+          <p class="text-sm text-ni-text-muted font-medium">Woman-Owned Business</p>
+        </div>
+        <div class="text-center">
+          <img src="/images/certifications/aisc-logo.png" alt="AISC Member" class="h-20 object-contain mx-auto mb-3" loading="lazy" />
+          <p class="text-sm text-ni-text-muted font-medium">AISC Member</p>
+        </div>
+      </div>
+      <p class="text-center text-ni-text-muted text-sm mt-8">
+        NIST 800-171 compliance currently in progress to support defense and government project requirements.
+      </p>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container-narrow">
+      <div class="max-w-xl mx-auto text-center">
+        <div class="card p-8">
+          <h3 class="text-xl font-semibold text-ni-navy mb-3">Meet Our Team</h3>
+          <p class="text-ni-text-muted text-sm mb-5">
+            Learn about the leadership team driving Novel Iron Works forward.
+          </p>
+          <a href="/leadership" class="btn-primary">Our Leadership</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="reveal">
+    <CTASection />
+  </div>
+</BaseLayout>

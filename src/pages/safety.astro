@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import FeatureGrid from '@components/FeatureGrid.astro';
+import CTASection from '@components/CTASection.astro';
+import { icons } from '@components/icons';
+---
+
+<BaseLayout title="Safety" description="Novel Iron Works is committed to maintaining a zero accident work environment with an EMR rating below 1 for over 20 consecutive years.">
+  <Hero
+    size="small"
+    title="Safety"
+    subtitle="Striving for a Zero Accident Environment"
+    showCTA={false}
+  />
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="mb-6">Our Safety Commitment</h2>
+          <p class="text-ni-text-muted mb-4">
+            Novel Iron Works is committed to providing a safe and healthy work environment for all employees. Our goal is to maintain a zero accident workplace through continuous safety training, proactive hazard identification, and a culture where every team member takes responsibility for safety.
+          </p>
+          <p class="text-ni-text-muted mb-4">
+            We are proud to have maintained an Experience Modification Rate (EMR) below 1 for over 20 consecutive years — a testament to our ongoing commitment to workplace safety and the effectiveness of our safety programs.
+          </p>
+          <p class="text-ni-text-muted">
+            Our comprehensive safety program includes a dedicated Safety Committee, a rotating Safety Compliance Officer program, weekly toolbox meetings, and thorough orientation for all new employees.
+          </p>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-lg">
+          <img
+            src="/images/safety/safety-img.jpg"
+            alt="Novel Iron Works safety practices on the job site"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container-narrow">
+      <FeatureGrid
+        columns={3}
+        features={[
+          {
+            icon: icons.shield,
+            title: 'EMR Below 1 for 20+ Years',
+            description: 'Our Experience Modification Rate has remained below 1 for over two decades, reflecting our exceptional safety track record.',
+          },
+          {
+            icon: icons.users,
+            title: 'Safety Committee',
+            description: 'A dedicated committee with representatives from all levels of management and manufacturing to oversee and improve safety practices.',
+          },
+          {
+            icon: icons.clipboard,
+            title: 'Compliance Officer Program',
+            description: 'Rotating individual inspections conducted by designated Safety Compliance Officers to identify and address hazards proactively.',
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">Safety Programs</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card">
+          <div class="w-12 h-12 bg-ni-bg-soft rounded-lg flex items-center justify-center mb-4">
+            <Fragment set:html={icons.shield} />
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">New Employee Safety Orientation</h3>
+          <p class="text-ni-text-muted text-sm">
+            Every new employee receives a comprehensive safety orientation covering workplace hazards, proper equipment usage, emergency procedures, and company safety policies before beginning work.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="w-12 h-12 bg-ni-bg-soft rounded-lg flex items-center justify-center mb-4">
+            <Fragment set:html={icons.users} />
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">Weekly Toolbox Meetings</h3>
+          <p class="text-ni-text-muted text-sm">
+            Regular weekly meetings bring teams together to discuss safety topics, review recent incidents or near-misses, and reinforce safe work practices across all departments.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="w-12 h-12 bg-ni-bg-soft rounded-lg flex items-center justify-center mb-4">
+            <Fragment set:html={icons.clipboard} />
+          </div>
+          <h3 class="text-lg font-semibold text-ni-navy mb-2">Rotating Safety Inspections</h3>
+          <p class="text-ni-text-muted text-sm">
+            Designated Safety Compliance Officers conduct rotating individual inspections throughout the facility, ensuring ongoing compliance and identifying potential hazards before they become incidents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

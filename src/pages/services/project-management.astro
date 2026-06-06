@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import CTASection from '@components/CTASection.astro';
+---
+
+<BaseLayout
+  title="Project Management"
+  description="Novel Iron Works Project Management team coordinates all phases from fabrication to erection, ensuring on-time and on-budget delivery."
+>
+  <Hero
+    title="Project Management"
+    subtitle="Coordinating all phases of the project from fabrication to erection."
+    size="small"
+    showCTA={false}
+  />
+
+  <!-- Project Management -->
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="mb-6">Project Management</h2>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            Our Project Engineering and Management Department oversees and coordinates all phases of
+            every project, from fabrication through erection. This comprehensive approach ensures
+            seamless execution and on-time delivery.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed mb-4">
+            We maintain a continuous improvement process, constantly refining our methods to deliver
+            better results. Our project managers serve as the central point of coordination between
+            general contractors, engineers, and architects.
+          </p>
+          <p class="text-ni-text-muted leading-relaxed">
+            Clear communication and proactive planning are the cornerstones of our project management
+            approach. We keep all stakeholders informed and aligned throughout the life of the project.
+          </p>
+        </div>
+        <div>
+          <img
+            src="/images/services/untitled-1.png"
+            alt="Project management at Novel Iron Works"
+            class="rounded-xl shadow-lg w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Manage -->
+  <section class="section-alt">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">What We Manage</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {[
+          {
+            title: 'Material Procurement & Tracking',
+            description: 'Strategic sourcing and real-time tracking of all steel and materials from order through delivery.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>',
+          },
+          {
+            title: 'Fabrication Scheduling',
+            description: 'Optimized production scheduling to maximize shop efficiency and meet project deadlines.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>',
+          },
+          {
+            title: 'Delivery Coordination',
+            description: 'Logistics management ensuring the right steel arrives at the right place at the right time.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" /></svg>',
+          },
+          {
+            title: 'Erection Planning',
+            description: 'Detailed erection sequences and crane plans for safe and efficient steel installation.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>',
+          },
+          {
+            title: 'Quality Assurance',
+            description: 'Rigorous quality control processes from shop fabrication through final field inspection.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>',
+          },
+          {
+            title: 'Client Communication',
+            description: 'Proactive updates and transparent reporting to keep all stakeholders informed throughout the project.',
+            icon: '<svg class="w-6 h-6 text-ni-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>',
+          },
+        ].map((item) => (
+          <div class="card text-center">
+            <div class="w-14 h-14 bg-ni-gold/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+              <Fragment set:html={item.icon} />
+            </div>
+            <h3 class="text-lg font-semibold text-ni-navy mb-2">{item.title}</h3>
+            <p class="text-ni-text-muted text-sm">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>

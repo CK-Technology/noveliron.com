@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import StatsBar from '@components/StatsBar.astro';
+import EquipmentCard from '@components/EquipmentCard.astro';
+import CTASection from '@components/CTASection.astro';
+import { equipment } from '@data/equipment';
+---
+
+<BaseLayout title="Our Facilities" description="26 acres of state-of-the-art steel fabrication capacity in Greenland, New Hampshire.">
+  <Hero
+    size="small"
+    title="Our Facilities"
+    subtitle="26 acres of state-of-the-art steel fabrication capacity in Greenland, New Hampshire."
+    showCTA={false}
+  />
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <h2 class="mb-6">Novel Yard</h2>
+
+          <div class="mb-8">
+            <h3 class="text-lg font-semibold text-ni-navy mb-3">Stock Yard</h3>
+            <ul class="space-y-2 text-ni-text-muted">
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                3,500+ tons of steel inventory on hand
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                20-ton overhead crane
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                15-ton forklift capacity
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold text-ni-navy mb-3">Property</h3>
+            <ul class="space-y-2 text-ni-text-muted">
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                26 acres located on I-95 in Greenland, NH
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                Within an hour of Portland, ME and Boston, MA
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                110,000 sq ft of fabrication space
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                12,000 sq ft office building
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                8 acres of steel storage
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-ni-gold font-bold mt-0.5">&#8226;</span>
+                10 acres of railside storage
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl overflow-hidden shadow-lg">
+          <img
+            src="/images/facility/novel-yard.png"
+            alt="Novel Iron Works yard and fabrication facility in Greenland, NH"
+            class="w-full h-auto object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <StatsBar stats={[
+    { value: '3,500+', label: 'Tons Inventory' },
+    { value: '110,000', label: 'Sq Ft Fabrication' },
+    { value: '50+', label: 'Trailers' },
+    { value: '10 Acres', label: 'Railside Storage' },
+  ]} />
+
+  <section class="section">
+    <div class="container-narrow">
+      <h2 class="text-center mb-12">Fabrication Equipment</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {equipment.map((item) => (
+          <EquipmentCard
+            name={item.name}
+            description={item.description}
+            image={item.image}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
