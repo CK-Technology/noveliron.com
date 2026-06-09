@@ -90,25 +90,6 @@ pnpm build
 pnpm preview
 ```
 
-The dev server runs at `http://localhost:4321` by default.
-
-## Project Structure
-
-```
-noveliron.com/
-├── src/
-│   ├── pages/              # Routes (home, about, services/, projects, etc.)
-│   ├── components/         # 12 reusable Astro components + icons.ts
-│   ├── layouts/            # BaseLayout.astro (meta, fonts, Alpine, animations)
-│   ├── data/               # projects.ts, equipment.ts
-│   ├── styles/             # global.css (Tailwind @theme + layers + animations)
-│   └── env.d.ts
-├── public/images/          # Deployed imagery (hero, projects, equipment, ...)
-├── assets/                 # Source imagery
-├── astro.config.mjs        # Site URL + Tailwind vite plugin
-├── tsconfig.json           # Strict TS config + path aliases
-└── package.json
-```
 
 ## Configuration
 
