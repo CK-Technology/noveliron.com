@@ -62,6 +62,37 @@ To add or reorder content, edit the array and drop the matching image under
 `public/images/projects/` or `public/images/equipment/` — see
 [development.md](development.md#add-or-edit-a-project).
 
+### How content reaches the page
+
+Content is data-driven: the typed arrays in `src/data/` are mapped over by the card components,
+which are composed into pages and rendered to static HTML at build time. Images are pulled by
+path from `public/images/`.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Inter, system-ui, sans-serif','primaryColor':'#EFF6FF','primaryBorderColor':'#1B2A4A','primaryTextColor':'#1F2937','lineColor':'#B8922A','fontSize':'14px'}}}%%
+flowchart TB
+    PROJ["projects.ts<br/>Project[] · 15 entries"]:::data
+    EQUIP["equipment.ts<br/>Equipment[] · 6 machines"]:::data
+    IMG["public/images/<br/>projects/ · equipment/"]:::asset
+    PCARD["ProjectCard.astro"]:::comp
+    ECARD["EquipmentCard.astro"]:::comp
+    PAGES["Pages<br/>projects · index · facilities"]:::comp
+    HTML["dist/<br/>static HTML"]:::dev
+
+    PROJ --> PCARD
+    EQUIP --> ECARD
+    IMG -.->|"by path"| PCARD
+    IMG -.->|"by path"| ECARD
+    PCARD --> PAGES
+    ECARD --> PAGES
+    PAGES ==>|"astro build"| HTML
+
+    classDef data fill:#FFF7ED,stroke:#D4A832,stroke-width:1.5px,color:#9A3412;
+    classDef asset fill:#F8FAFC,stroke:#6B7280,stroke-width:1.5px,color:#1F2937;
+    classDef comp fill:#EFF6FF,stroke:#1B2A4A,stroke-width:1.5px,color:#1F2937;
+    classDef dev fill:#1B2A4A,stroke:#B8922A,stroke-width:1.5px,color:#FFFFFF;
+```
+
 ## Icons Inventory
 
 `src/components/icons.ts` exports inline SVG strings (line icons tinted `text-ni-gold`, plus a

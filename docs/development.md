@@ -43,6 +43,33 @@ docs/             # This documentation
 
 See [content.md](content.md) for the full page, component, and data inventory.
 
+## Dev & Build Loop
+
+The day-to-day loop is `pnpm dev` (hot-reloading dev server) while editing; `pnpm build`
+produces the static `dist/`, and `pnpm preview` serves that build locally for a final check.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Inter, system-ui, sans-serif','primaryColor':'#EFF6FF','primaryBorderColor':'#1B2A4A','primaryTextColor':'#1F2937','lineColor':'#B8922A','fontSize':'14px'}}}%%
+flowchart TB
+    EDIT["Edit src/<br/>.astro · global.css · data/*.ts"]:::dev
+    DEV["pnpm dev<br/>astro dev server :4321"]:::dev
+    HMR(["Browser<br/>hot module reload"]):::public
+    BUILD["pnpm build<br/>astro build · Vite"]:::dev
+    DIST["dist/<br/>static HTML · CSS · Alpine JS"]:::dev
+    PREVIEW["pnpm preview<br/>serve dist/ locally"]:::dev
+
+    EDIT --> DEV
+    DEV -.->|"watch + reload"| HMR
+    HMR -.->|"iterate"| EDIT
+    EDIT ==>|"ready to ship"| BUILD
+    BUILD ==> DIST ==> PREVIEW
+
+    classDef dev fill:#EFF6FF,stroke:#1B2A4A,stroke-width:1.5px,color:#1F2937;
+    classDef public fill:#F8FAFC,stroke:#6B7280,stroke-width:1.5px,color:#1F2937;
+```
+
+See [deployment.md](deployment.md) for shipping `dist/` to production.
+
 ## Conventions
 
 ### Path aliases

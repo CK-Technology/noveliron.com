@@ -31,6 +31,33 @@ The `@theme` tokens generate matching utilities (`bg-ni-navy`, `text-ni-gold`,
 `text-white/80`). Use the tokens through these utilities rather than hard-coding hex values so
 the palette stays consistent.
 
+### Token pipeline
+
+A single source of truth flows outward: tokens defined once in `@theme` generate the utility
+classes, which are either used directly in markup or composed into the named `@layer components`
+classes, which the `.astro` components consume.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'Inter, system-ui, sans-serif','primaryColor':'#EFF6FF','primaryBorderColor':'#1B2A4A','primaryTextColor':'#1F2937','lineColor':'#B8922A','fontSize':'14px'}}}%%
+flowchart TB
+    THEME["@theme tokens<br/>--color-ni-* · --font-sans<br/>(global.css)"]:::token
+    UTIL["Generated utilities<br/>bg-ni-navy · text-ni-gold<br/>+ opacity: bg-ni-navy/80"]:::util
+    COMPCLS["@layer components<br/>.btn* · .section* · .card"]:::util
+    ASTRO[".astro components<br/>Hero · ServiceCard · Footer"]:::comp
+    UI(["Rendered UI<br/>brand-consistent"]):::public
+
+    THEME ==> UTIL
+    UTIL ==>|"@apply / grouped selectors"| COMPCLS
+    UTIL -->|"used directly in markup"| ASTRO
+    COMPCLS ==> ASTRO
+    ASTRO ==> UI
+
+    classDef token fill:#1B2A4A,stroke:#B8922A,stroke-width:1.5px,color:#FFFFFF;
+    classDef util fill:#FFF7ED,stroke:#D4A832,stroke-width:1.5px,color:#9A3412;
+    classDef comp fill:#EFF6FF,stroke:#1B2A4A,stroke-width:1.5px,color:#1F2937;
+    classDef public fill:#F8FAFC,stroke:#6B7280,stroke-width:1.5px,color:#1F2937;
+```
+
 ## Gradients
 
 | Gradient | Definition | Usage |

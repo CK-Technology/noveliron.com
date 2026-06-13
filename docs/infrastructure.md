@@ -25,7 +25,7 @@ The priorities, in order, are:
 **Decision:** Use [Astro](https://astro.build) **6.4.4** with static output (no SSR adapter).
 
 **Why:** Astro ships zero JavaScript by default and renders everything to plain HTML/CSS at
-build time. For a content-driven marketing site like this it is ideal — pages load instantly,
+build time. For a content-driven site like this it is ideal — pages load instantly,
 there is no hydration cost, and the output is trivially cacheable. Astro's component model
 (`.astro` files) keeps markup, scoped styles, and light logic together without pulling in a
 full client-side framework like React or Vue.

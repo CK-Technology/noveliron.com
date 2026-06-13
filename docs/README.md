@@ -31,7 +31,7 @@ The flat documentation set — the same structure used across the sibling CK sit
 
 | Document | Description |
 |----------|-------------|
-| [architecture.md](architecture.md) | Tech stack rationale, key decisions, trade-offs, resulting-architecture diagram |
+| [infrastructure.md](infrastructure.md) | Tech stack rationale, key decisions, trade-offs, resulting-architecture diagram |
 | [development.md](development.md) | Local setup, conventions, Tailwind v4 gotchas, adding pages/services/projects/equipment |
 | [deployment.md](deployment.md) | Build, transfer pipeline, NGINX config, TLS, DNS-01 (PVE1 NGINX VM behind Cloudflare) |
 | [security.md](security.md) | Trust planes, CrowdSec bouncer + topology, observability, Zero Trust management plane |
@@ -69,7 +69,7 @@ The nested topic guides — detailed walkthroughs of how the frontend is compose
 |---|---|
 | **Owner** | Novel Iron Works, Inc. |
 | **Developer** | Christopher Kelley (CK Technology LLC) |
-| **Type** | Marketing site for a structural steel fabrication & erection company |
+| **Type** | Company website for Novel Iron Works, Inc. — structural steel fabrication & erection, New England |
 | **Framework** | Astro 6.4.4 (zero JS by default) |
 | **Styling** | Tailwind CSS v4 (CSS-first, `@tailwindcss/vite`) |
 | **Package manager** | pnpm |

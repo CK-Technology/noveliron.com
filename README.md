@@ -30,9 +30,9 @@
 
 ## Overview
 
-Noveliron.com is the marketing website for Novel Iron Works, a structural steel
+Noveliron.com is the company website for Novel Iron Works, a structural steel
 fabrication and erection company serving New England. The site is a fast,
-statically generated Astro build that showcases the company's services,
+statically generated Astro build that presents the company's services,
 project portfolio, facilities, and team. This repository is an active design
 exploration as we refresh the brand and modernize the web presence.
 
